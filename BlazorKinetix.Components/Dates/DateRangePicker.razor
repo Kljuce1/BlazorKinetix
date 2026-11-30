@@ -11,7 +11,11 @@
     <button type="button" class="bk-date-range-trigger" aria-haspopup="dialog" aria-expanded="@(open ? "true" : "false")" disabled="@Disabled" @onclick="Toggle">@(Value is { } range ? $"{range.Start.ToString(DateFormat, CultureInfo.CurrentCulture)} – {range.End.ToString(DateFormat, CultureInfo.CurrentCulture)}" : Placeholder ?? Texts.Get("Date.ChooseRange"))</button>
     @if (open)
     {
-        <div class="bk-date-range-popover" role="dialog" aria-label="@(Label ?? Texts.Get("Date.ChooseRange"))" @onkeydown="OnKeyDown">
+        <div popover="@(UsePopover ? "manual" : null)" class="bk-date-range-popover" role="dialog" aria-label="@(Label ?? Texts.Get("Date.ChooseRange"))" @onkeydown="OnKeyDown">
+            @if (UsePopover)
+            {
+                <PopoverAttachment AnchorSelector=".bk-date-range-trigger" Placement="field" OnDismiss="@(Close)" />
+            }
             <div class="bk-date-range-top"><strong>@(draftStart.HasValue ? Texts.Get("Date.ChooseEnd") : Texts.Get("Date.ChooseStart"))</strong><button type="button" aria-label="@Texts.Get("Date.Close")" @onclick="Close">×</button></div>
             <CalendarPanel @bind-VisibleMonth="visibleMonth" RangeStart="@(draftStart ?? Value?.Start)" RangeEnd="@(draftStart.HasValue ? null : Value?.End)" MinDate="MinDate" MaxDate="MaxDate" DisabledDates="DisabledDates" Availability="Availability" DayContent="DayContent" DateClicked="Select" PreviousIcon="PreviousIcon" NextIcon="NextIcon" PreviousIconClass="@PreviousIconClass" NextIconClass="@NextIconClass" />
             @if (!string.IsNullOrWhiteSpace(error))
@@ -23,6 +27,9 @@
 </div>
 
 @code {
+    /// <summary>Opens the panel above scrollable containers, anchored to the control.</summary>
+    [Parameter] public bool UsePopover { get; set; }
+
     /// <summary>Gets or sets the confirmed range.</summary>
     [Parameter] public DateRange? Value { get; set; }
     /// <summary>Runs when a complete range is selected.</summary>

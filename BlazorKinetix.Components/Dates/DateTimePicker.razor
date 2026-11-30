@@ -11,7 +11,11 @@
     <button type="button" class="bk-date-time-trigger" aria-haspopup="dialog" aria-expanded="@(open ? "true" : "false")" disabled="@Disabled" @onclick="Toggle">@(Value?.ToString(DisplayFormat, CultureInfo.CurrentCulture) ?? Placeholder ?? Texts.Get("DateTime.Choose"))</button>
     @if (open)
     {
-        <div class="bk-date-time-popover" role="dialog" aria-label="@(Label ?? Texts.Get("DateTime.Choose"))" @onkeydown="OnKeyDown">
+        <div popover="@(UsePopover ? "manual" : null)" class="bk-date-time-popover" role="dialog" aria-label="@(Label ?? Texts.Get("DateTime.Choose"))" @onkeydown="OnKeyDown">
+            @if (UsePopover)
+            {
+                <PopoverAttachment AnchorSelector=".bk-date-time-trigger" Placement="field" OnDismiss="@(Close)" />
+            }
             <div class="bk-date-time-top"><strong>@(draftDate.HasValue ? Texts.Get("Time.Choose") : Texts.Get("Date.Choose"))</strong><button type="button" aria-label="@Texts.Get("Date.Close")" @onclick="Close">×</button></div>
             @if (draftDate.HasValue)
             {
@@ -27,6 +31,9 @@
 </div>
 
 @code {
+    /// <summary>Opens the panel above scrollable containers, anchored to the control.</summary>
+    [Parameter] public bool UsePopover { get; set; }
+
     /// <summary>Gets or sets the selected local date and time.</summary>
     [Parameter] public DateTime? Value { get; set; }
     /// <summary>Runs after both a date and a time are selected.</summary>

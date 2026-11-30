@@ -34,7 +34,11 @@
             <svg class="bk-action-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 7 6 6 6-6" /></svg>
         }
     </button>
-    <div class="bk-action-items" role="menu" aria-label="@(MenuLabel ?? AriaLabel ?? TriggerText ?? "Actions")">
+    <div popover="@(UsePopover ? "manual" : null)" class="bk-action-items" role="menu" aria-label="@(MenuLabel ?? AriaLabel ?? TriggerText ?? "Actions")">
+        @if (UsePopover && isOpen)
+        {
+            <PopoverAttachment AnchorSelector=".bk-action-trigger" Placement="@(Mode == ActionMenuMode.Fan ? "fan" : "menu")" OnDismiss="@(CloseAsync)" />
+        }
         @for (var index = 0; index < Items.Count; index++)
         {
             var item = Items[index];
@@ -53,6 +57,9 @@
 </div>
 
 @code {
+    /// <summary>Opens the panel above scrollable containers, anchored to the control.</summary>
+    [Parameter] public bool UsePopover { get; set; }
+
     /// <summary>Sets the menu layout.</summary>
     [Parameter] public ActionMenuMode Mode { get; set; } = ActionMenuMode.Dropdown;
     /// <summary>Defines the menu actions.</summary>

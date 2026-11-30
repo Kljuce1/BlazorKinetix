@@ -42,7 +42,11 @@
     </div>
     @if (isOpen)
     {
-        <div class="bk-listbox-popup">
+        <div popover="@(UsePopover ? "manual" : null)" class="bk-listbox-popup">
+            @if (UsePopover)
+            {
+                <PopoverAttachment AnchorSelector=".bk-listbox-trigger" Placement="field" OnDismiss="@(CloseAsync)" />
+            }
             @if (Search)
             {
                 <div class="bk-listbox-search">
@@ -102,6 +106,9 @@
 </div>
 
 @code {
+    /// <summary>Opens the panel above scrollable containers, anchored to the control.</summary>
+    [Parameter] public bool UsePopover { get; set; }
+
     /// <summary>Defines the available options.</summary>
     [Parameter] public IReadOnlyList<ListBoxItem<TValue>> Items { get; set; } = [];
     /// <summary>Sets the selected value.</summary>

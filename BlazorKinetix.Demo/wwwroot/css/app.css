@@ -109,5 +109,8 @@ main { max-width:1250px; margin:auto; padding:0 2rem 5rem; }
 .date-card .date-result { display:block; min-height:1.5rem; margin:.8rem 0; color:var(--page-muted); font-size:.78rem; }
 .class-date-picker { --bk-date-selected:#7454c6; --bk-date-on-selected:#fff; --bk-date-arrow-background:#7454c6; }
 .appointment-picker { --bk-date-selected:#bb5a32; --bk-date-on-selected:#fff; }
+dialog.demo-popup-test-modal[open] { display:flex; flex-direction:column; height:min(23rem,calc(100dvh - 2rem)); max-height:calc(100dvh - 2rem); overflow:hidden; }
+dialog.demo-popup-test-modal .bk-modal-head { flex:none; }
+dialog.demo-popup-test-modal .bk-modal-body { display:flex; flex:1; flex-direction:column; min-height:0; max-height:none; overflow:auto; }
 @media (max-width:1050px) { .date-showcase { grid-template-columns:minmax(0,1fr); } }
 @media (max-width:600px) { .date-card { padding:1.1rem; } .date-card .bk-horizontal-date { max-width:100%; } }

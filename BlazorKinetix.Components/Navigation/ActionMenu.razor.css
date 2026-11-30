@@ -202,6 +202,11 @@
     box-shadow: 0 4px 12px #0002
 }
 
+.bk-action-menu-fan.is-open .bk-action-items:popover-open .bk-action-position {
+    transform: translate(calc(-50% + var(--bk-popover-x, var(--bk-action-x))),
+                         calc(-50% + var(--bk-popover-y, var(--bk-action-y))));
+}
+
 .bk-action-menu-fan .bk-action-label {
     position: absolute;
     width: 1px;

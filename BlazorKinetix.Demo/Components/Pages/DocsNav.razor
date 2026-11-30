@@ -9,7 +9,7 @@
         {
             <div class="docs-nav-group">
                 <span>@T(group.Label)</span>
-                @foreach (var item in matches) { <a href="/docs#@item.Id">@ItemTitle(item.Name)</a> }
+                @foreach (var item in matches) { <a href="@($"/{System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName}/docs#{item.Id}")">@ItemTitle(item.Name)</a> }
             </div>
         }
     }

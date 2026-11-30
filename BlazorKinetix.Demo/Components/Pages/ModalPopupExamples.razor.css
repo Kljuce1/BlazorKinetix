@@ -1,0 +1,66 @@
+.modal-popup-tests {
+    margin-top: 1.4rem;
+    padding: 1.5rem;
+    border: 1px solid var(--page-border);
+    border-radius: 1.1rem;
+    background: var(--page-card);
+}
+
+.modal-popup-tests h3 {
+    margin: 0 0 .35rem;
+    font-size: 1.3rem;
+}
+
+.modal-popup-tests p {
+    margin: 0 0 1rem;
+    color: var(--page-muted);
+}
+
+.modal-popup-tests-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: .7rem;
+}
+
+.modal-popup-test-button {
+    min-height: 44px;
+    padding: .65rem .9rem;
+    border: 1px solid var(--page-border);
+    border-radius: .7rem;
+    background: var(--page-surface, var(--page-card));
+    color: var(--page-text);
+    text-align: left;
+    cursor: pointer;
+}
+
+.modal-popup-test-button:hover {
+    border-color: var(--bk-primary);
+}
+
+.modal-popup-test-button:focus-visible {
+    outline: 2px solid var(--bk-primary);
+    outline-offset: 2px;
+}
+
+.modal-popup-test-content > p:first-child {
+    margin: 0;
+}
+
+.modal-popup-test-content {
+    display: flex;
+    gap: .6rem;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.modal-popup-test-control {
+    margin-top: auto;
+    padding: 1rem;
+    border: 1px dashed var(--bk-border, #bdcbd2);
+    border-radius: .8rem;
+}
+
+.modal-popup-test-result {
+    margin: .75rem 0 0;
+}

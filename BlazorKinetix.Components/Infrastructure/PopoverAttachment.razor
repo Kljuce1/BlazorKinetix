@@ -1,0 +1,47 @@
+@namespace BlazorKinetix.Components
+@using Microsoft.JSInterop
+@inject IJSRuntime JS
+@implements IAsyncDisposable
+
+<bk-popover-attachment hidden @ref="marker"></bk-popover-attachment>
+
+@code {
+    [Parameter] public string? AnchorSelector { get; set; }
+    [Parameter] public string Placement { get; set; } = "field";
+    [Parameter] public EventCallback OnDismiss { get; set; }
+
+    private ElementReference marker;
+    private IJSObjectReference? module;
+    private DotNetObjectReference<PopoverAttachment>? reference;
+    private bool disposed;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            module = await JS.InvokeAsync<IJSObjectReference>("import", "./_content/BlazorKinetix/popover.js");
+            if (disposed)
+            {
+                await module.DisposeAsync();
+                return;
+            }
+            reference = DotNetObjectReference.Create(this);
+        }
+        if (module is not null && !disposed)
+            await module.InvokeVoidAsync("attach", marker, AnchorSelector, Placement, reference);
+    }
+
+    [JSInvokable]
+    public Task Dismiss() => disposed ? Task.CompletedTask : OnDismiss.InvokeAsync();
+
+    public async ValueTask DisposeAsync()
+    {
+        disposed = true;
+        reference?.Dispose();
+        if (module is not null)
+        {
+            try { await module.DisposeAsync(); }
+            catch (JSDisconnectedException) { }
+        }
+    }
+}

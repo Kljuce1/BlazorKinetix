@@ -3,10 +3,10 @@
 
 <header class="site-header">
     <div class="site-header-inner">
-        <a class="brand" href="/" aria-label="BlazorKinetix"><span class="brand-mark"><img src="/android-chrome-192x192.png" width="36" height="36" alt="" /></span><span>BlazorKinetix</span></a>
+        <a class="brand" href="@HomePath" aria-label="BlazorKinetix"><span class="brand-mark"><img src="/android-chrome-192x192.png" width="36" height="36" alt="" /></span><span>BlazorKinetix</span></a>
         <nav class="desktop-nav" aria-label="@T("Demo.Nav.Label")">
-            <a href="/#catalog">@T("Demo.Nav.Controls")</a>
-            <a href="/docs">@T("Demo.Nav.Docs")</a>
+            <a href="@(HomePath + "#catalog")">@T("Demo.Nav.Controls")</a>
+            <a href="@DocsPath">@T("Demo.Nav.Docs")</a>
             <a class="resource-link" href="https://github.com/Kljuce1/BlazorKinetix" target="_blank" rel="noopener noreferrer"><span class="resource-icon"><img src="/images/github.svg" alt="" /></span>GitHub</a>
             <a class="resource-link" href="https://www.nuget.org/packages/BlazorKinetix" target="_blank" rel="noopener noreferrer"><span class="resource-icon"><img src="/images/nuget.svg" alt="" /></span>NuGet</a>
         </nav>
@@ -16,8 +16,8 @@
             <details class="mobile-menu">
                 <summary aria-label="@T("Demo.Nav.OpenMenu")" title="@T("Demo.Nav.OpenMenu")"><span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span></summary>
                 <nav aria-label="@T("Demo.Nav.Label")">
-                    <a href="/#catalog" onclick="this.closest('details').open=false">@T("Demo.Nav.Controls")</a>
-                    <a href="/docs">@T("Demo.Nav.Docs")</a>
+                    <a href="@(HomePath + "#catalog")" onclick="this.closest('details').open=false">@T("Demo.Nav.Controls")</a>
+                    <a href="@DocsPath">@T("Demo.Nav.Docs")</a>
                     <a class="resource-link" href="https://github.com/Kljuce1/BlazorKinetix" target="_blank" rel="noopener noreferrer"><span class="resource-icon"><img src="/images/github.svg" alt="" /></span>GitHub</a>
                     <a class="resource-link" href="https://www.nuget.org/packages/BlazorKinetix" target="_blank" rel="noopener noreferrer"><span class="resource-icon"><img src="/images/nuget.svg" alt="" /></span>NuGet</a>
                 </nav>
@@ -30,5 +30,7 @@
 
 @code {
     private string Language => System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    private string HomePath => $"/{Language}/";
+    private string DocsPath => $"/{Language}/docs";
     private string T(string key) => Texts.Get(key);
 }

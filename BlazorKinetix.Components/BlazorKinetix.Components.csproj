@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <PackageId>BlazorKinetix</PackageId>
-    <Version>1.0.2</Version>
+    <Version>1.0.3</Version>
     <Authors>Ivan Kljuce</Authors>
     <Description>Themeable form, action, feedback, date, and time components for Blazor Server and WebAssembly.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
@@ -15,7 +15,8 @@
     <RepositoryUrl>https://github.com/Kljuce1/BlazorKinetix</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>blazor;components;ui;razor;webassembly</PackageTags>
-    <PackageReleaseNotes>NuGet package readme now renders correctly. InputBox integer and decimal fields reject nonnumeric input; decimal fields use the active culture's separator and convert a numeric keypad period when needed.</PackageReleaseNotes>
+    <PackageReleaseNotes>- Added `UsePopover` to DatePicker, DateRangePicker, DateTimePicker, TimePicker, ListBox, Autocomplete, ActionMenu, and Tooltip. It keeps popups visible inside scrollable dialogs without opening a second modal.
+- Added `UseModal` to DatePicker to open the calendar in a separate compact dialog.</PackageReleaseNotes>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>

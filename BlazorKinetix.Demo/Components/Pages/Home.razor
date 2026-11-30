@@ -1,4 +1,5 @@
-@page "/"
+@page "/en"
+@page "/es"
 @rendermode InteractiveServer
 @inject KinetixTexts Texts
 @inject NavigationManager Navigation
@@ -6,10 +7,13 @@
 <PageTitle>@T("Demo.Home.PageTitle")</PageTitle>
 <HeadContent>
     <meta name="description" content="@T("Demo.Home.SeoDescription")" />
-    <link rel="canonical" href="@Navigation.BaseUri" />
+    <link rel="canonical" href="@HomeUrl" />
+    <link rel="alternate" hreflang="en" href="@EnglishUrl" />
+    <link rel="alternate" hreflang="es" href="@SpanishUrl" />
+    <link rel="alternate" hreflang="x-default" href="@EnglishUrl" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="BlazorKinetix" />
-    <meta property="og:url" content="@Navigation.BaseUri" />
+    <meta property="og:url" content="@HomeUrl" />
     <meta property="og:title" content="@T("Demo.Home.PageTitle")" />
     <meta property="og:description" content="@T("Demo.Home.SeoDescription")" />
     <meta property="og:image" content="@BannerUrl" />
@@ -156,6 +160,7 @@
 <section class="section" id="modal">
     <div class="section-heading"><span class="eyebrow">@T("Demo.Modal.Eyebrow")</span><div><h2>Modal</h2><p>@T("Demo.Modal.Description")</p></div></div>
     <div class="card tooltip-card"><Button Text="@T("Demo.Modal.Open")" OnAction="() => detailsOpen = true" /><p>@T("Demo.Modal.CardDescription")</p><button class="view-code" type="button" @onclick='() => ShowCode("modal")'>@T("Demo.Code.View")</button></div>
+    <ModalPopupExamples />
 </section>
 
 <DialogExamples OnShowCode="ShowCode" />
@@ -189,6 +194,9 @@
     private string feedbackStatusKey = "Demo.Status.Empty";
     private string slideStatusKey = "Demo.Status.Empty";
     private string T(string key) => Texts.Get(key);
+    private string EnglishUrl => new Uri(new Uri(Navigation.BaseUri), "en/").AbsoluteUri;
+    private string SpanishUrl => new Uri(new Uri(Navigation.BaseUri), "es/").AbsoluteUri;
+    private string HomeUrl => System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "es" ? SpanishUrl : EnglishUrl;
     private string BannerUrl => new Uri(new Uri(Navigation.BaseUri), "images/Banner_1200x630.jpg").AbsoluteUri;
 
     private void ShowCode(string key)

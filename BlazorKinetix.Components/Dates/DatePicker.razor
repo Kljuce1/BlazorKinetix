@@ -6,19 +6,35 @@
 <div class="bk-date-picker @CssClass">
     @if (!string.IsNullOrWhiteSpace(Label))
     {
-        <label>@Label</label>
+        <label id="@labelId" for="@triggerId">@Label</label>
     }
-    <button type="button" class="bk-date-trigger" aria-haspopup="dialog" aria-expanded="@(open ? "true" : "false")" disabled="@Disabled" @onclick="Toggle">@(Value?.ToString(DateFormat, CultureInfo.CurrentCulture) ?? Placeholder ?? Texts.Get("Date.Choose"))</button>
-    @if (open)
+    <button id="@triggerId" type="button" class="bk-date-trigger" aria-haspopup="dialog"
+            aria-labelledby="@(string.IsNullOrWhiteSpace(Label) ? null : $"{labelId} {triggerId}")"
+            aria-expanded="@(open ? "true" : "false")" disabled="@Disabled" @onclick="Toggle">@(Value?.ToString(DateFormat, CultureInfo.CurrentCulture) ?? Placeholder ?? Texts.Get("Date.Choose"))</button>
+    @if (UseModal)
     {
-        <div class="bk-date-popover" role="dialog" aria-label="@(Label ?? Texts.Get("Date.Calendar"))" @onkeydown="OnKeyDown">
+        <Modal @bind-IsOpen="open" Title="@(Label ?? Texts.Get("Date.Calendar"))" Size="ModalSize.Compact"
+               CloseLabel="@Texts.Get("Date.Close")" CssClass="@ModalCssClass">
+            <ChildContent>@Calendar</ChildContent>
+        </Modal>
+    }
+    else if (open)
+    {
+        <div popover="@(UsePopover ? "manual" : null)" class="bk-date-popover" role="dialog" aria-label="@(Label ?? Texts.Get("Date.Calendar"))" @onkeydown="OnKeyDown">
+            @if (UsePopover)
+            {
+                <PopoverAttachment AnchorSelector=".bk-date-trigger" Placement="field" OnDismiss="@(Close)" />
+            }
             <div class="bk-date-popover-top"><strong>@(Label ?? Texts.Get("Date.Calendar"))</strong><button type="button" aria-label="@Texts.Get("Date.Close")" @onclick="Close">×</button></div>
-            <CalendarPanel @bind-VisibleMonth="visibleMonth" Value="Value" MinDate="MinDate" MaxDate="MaxDate" DisabledDates="DisabledDates" Availability="Availability" DayContent="DayContent" DateClicked="Select" PreviousIcon="PreviousIcon" NextIcon="NextIcon" PreviousIconClass="@PreviousIconClass" NextIconClass="@NextIconClass" />
+            @Calendar
         </div>
     }
 </div>
 
 @code {
+    /// <summary>Opens the panel above scrollable containers, anchored to the control. UseModal takes precedence.</summary>
+    [Parameter] public bool UsePopover { get; set; }
+
     /// <summary>Gets or sets the selected date.</summary>
     [Parameter] public DateOnly? Value { get; set; }
     /// <summary>Runs when the selected date changes.</summary>
@@ -51,9 +67,19 @@
     [Parameter] public bool Disabled { get; set; }
     /// <summary>Adds CSS classes to the picker.</summary>
     [Parameter] public string? CssClass { get; set; }
+    /// <summary>Opens the calendar in a modal dialog, including when the DatePicker is inside another scrollable dialog.</summary>
+    [Parameter] public bool UseModal { get; set; }
+    /// <summary>Adds CSS classes to the calendar dialog when UseModal is enabled.</summary>
+    [Parameter] public string? ModalCssClass { get; set; }
 
+    private readonly string labelId = $"bk-date-label-{Guid.NewGuid():N}";
+    private readonly string triggerId = $"bk-date-trigger-{Guid.NewGuid():N}";
     private bool open;
     private DateOnly visibleMonth = DateOnly.FromDateTime(DateTime.Today);
+    private RenderFragment Calendar => @<CalendarPanel @bind-VisibleMonth="visibleMonth" Value="Value"
+        MinDate="MinDate" MaxDate="MaxDate" DisabledDates="DisabledDates" Availability="Availability"
+        DayContent="DayContent" DateClicked="Select" PreviousIcon="PreviousIcon" NextIcon="NextIcon"
+        PreviousIconClass="@PreviousIconClass" NextIconClass="@NextIconClass" />;
     protected override async Task OnParametersSetAsync()
     {
         if (Value is { } date && !DateSelectionRules.IsSelectable(date, MinDate, MaxDate, DisabledDates)) await ValueChanged.InvokeAsync(null);

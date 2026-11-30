@@ -6,11 +6,20 @@
     @ChildContent
     @if (visible && !string.IsNullOrWhiteSpace(Text))
     {
-        <span id="@tooltipId" class="bk-tooltip bk-tooltip--@Position.ToString().ToLowerInvariant()" role="tooltip">@Text</span>
+        <span id="@tooltipId" popover="@(UsePopover ? "manual" : null)" class="bk-tooltip bk-tooltip--@Position.ToString().ToLowerInvariant()" role="tooltip">
+            @if (UsePopover)
+            {
+                <PopoverAttachment AnchorSelector="" Placement="@Position.ToString().ToLowerInvariant()" OnDismiss="@(Hide)" />
+            }
+            @Text
+        </span>
     }
 </span>
 
 @code {
+    /// <summary>Opens the panel above scrollable containers, anchored to the control.</summary>
+    [Parameter] public bool UsePopover { get; set; }
+
     /// <summary>Content that anchors the tooltip.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
     /// <summary>Text displayed in the tooltip.</summary>

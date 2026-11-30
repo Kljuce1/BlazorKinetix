@@ -17,6 +17,13 @@ var localization = new RequestLocalizationOptions()
     .AddSupportedUICultures("en", "es");
 localization.RequestCultureProviders =
 [
+    new CustomRequestCultureProvider(context =>
+    {
+        var path = context.Request.Path;
+        var language = path.StartsWithSegments("/es", StringComparison.OrdinalIgnoreCase) ? "es"
+            : path.StartsWithSegments("/en", StringComparison.OrdinalIgnoreCase) ? "en" : null;
+        return Task.FromResult(language is null ? null : new ProviderCultureResult(language));
+    }),
     new CookieRequestCultureProvider(),
     new AcceptLanguageHeaderRequestCultureProvider()
 ];
@@ -33,6 +40,8 @@ app.UseHttpsRedirection();
 app.UseAntiforgery();
 
 app.MapStaticAssets();
+app.MapGet("/", () => Results.Redirect($"/{System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName}/"));
+app.MapGet("/docs", () => Results.Redirect($"/{System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName}/docs"));
 app.MapGet("/culture/{language}", (HttpContext context, string language, string? returnUrl) =>
 {
     if (language is not ("en" or "es")) return Results.BadRequest();
@@ -48,6 +57,8 @@ app.MapGet("/culture/{language}", (HttpContext context, string language, string?
         });
     var destination = returnUrl is not null && returnUrl.StartsWith('/') && !returnUrl.StartsWith("//")
         ? returnUrl : "/";
+    destination = destination.StartsWith("/docs", StringComparison.OrdinalIgnoreCase)
+        ? $"/{language}/docs" : $"/{language}/";
     return Results.LocalRedirect(destination);
 });
 app.MapRazorComponents<App>()

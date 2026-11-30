@@ -1,0 +1,92 @@
+@inject KinetixTexts Texts
+
+<div class="modal-popup-tests">
+    <h3>@T("Demo.Modal.PopupTests.Title")</h3>
+    <p>@T("Demo.Modal.PopupTests.Description")</p>
+    <div class="modal-popup-tests-grid">
+        @foreach (var example in Examples)
+        {
+            <button type="button" class="modal-popup-test-button" @onclick="() => Open(example)">@T($"Demo.Modal.Popup.{example}")</button>
+        }
+    </div>
+</div>
+
+<Modal Title="@T($"Demo.Modal.Popup.{activeExample}")" CssClass="demo-popup-test-modal" BodyCssClass="demo-popup-test-body" @bind-IsOpen="testOpen">
+    <div class="modal-popup-test-content" @key="activeExample">
+        <p>@T("Demo.Modal.PopupTests.Instructions")</p>
+        <Switch Label="@($"UsePopover = {(usePopover ? "true" : "false")}")" @bind-Checked="usePopover" />
+        <div class="modal-popup-test-control">
+            @switch (activeExample)
+            {
+                case "date":
+                    <DatePicker UsePopover="@usePopover" Label="@T("Demo.Modal.PopupTests.Field")" @bind-Value="date" />
+                    break;
+                case "date-range":
+                    <DateRangePicker UsePopover="@usePopover" Label="@T("Demo.Modal.PopupTests.Field")" @bind-Value="dateRange" />
+                    break;
+                case "date-time":
+                    <DateTimePicker UsePopover="@usePopover" Label="@T("Demo.Modal.PopupTests.Field")" @bind-Value="dateTime" />
+                    break;
+                case "time":
+                    <TimePicker UsePopover="@usePopover" Label="@T("Demo.Modal.PopupTests.Field")" MinTime="@(new TimeOnly(9, 0))" MaxTime="@(new TimeOnly(17, 0))" StepMinutes="30" @bind-Value="time" />
+                    break;
+                case "list-box":
+                    <ListBox UsePopover="@usePopover" TValue="string" Label="@T("Demo.Modal.PopupTests.Field")" Items="@ListOptions" Search="true" Clearable="true" @bind-Value="listValue" />
+                    break;
+                case "autocomplete":
+                    <Autocomplete UsePopover="@usePopover" TValue="string" Label="@T("Demo.Modal.PopupTests.Field")" Items="@Options" MinCharacters="0" @bind-Value="autocompleteValue" />
+                    break;
+                case "action-dropdown":
+                    <ActionMenu UsePopover="@usePopover" Mode="ActionMenuMode.Dropdown" Items="@Actions" TriggerText="@T("Demo.Modal.PopupTests.Action")" OnSelect="SelectAction" />
+                    <p class="modal-popup-test-result" role="status">@T("Demo.Modal.PopupTests.Selected"): @selectedAction</p>
+                    break;
+                case "action-fan":
+                    <ActionMenu UsePopover="@usePopover" Mode="ActionMenuMode.Fan" Items="@Actions" AriaLabel="@T("Demo.Modal.PopupTests.Action")" OnSelect="SelectAction" />
+                    <p class="modal-popup-test-result" role="status">@T("Demo.Modal.PopupTests.Selected"): @selectedAction</p>
+                    break;
+                case "tooltip":
+                    <Tooltip UsePopover="@usePopover" Text="@T("Demo.Modal.PopupTests.TooltipText")" Position="TooltipPosition.Bottom"><button type="button" class="modal-popup-test-button">@T("Demo.Modal.PopupTests.Hover")</button></Tooltip>
+                    break;
+            }
+        </div>
+    </div>
+</Modal>
+
+@code {
+    private static readonly string[] Examples = ["date", "date-range", "date-time", "time", "list-box", "autocomplete", "action-dropdown", "action-fan", "tooltip"];
+    private bool testOpen;
+    private bool usePopover;
+    private string activeExample = "date";
+    private DateOnly? date;
+    private DateRange? dateRange;
+    private DateTime? dateTime;
+    private TimeOnly? time;
+    private string? listValue, autocompleteValue;
+    private string selectedAction = "—";
+
+    private string T(string key) => Texts.Get(key);
+    private IReadOnlyList<ListBoxItem<string>> Options =>
+    [
+        new("one", T("Demo.Modal.PopupTests.OptionOne")),
+        new("two", T("Demo.Modal.PopupTests.OptionTwo")),
+        new("three", T("Demo.Modal.PopupTests.OptionThree"))
+    ];
+    private IReadOnlyList<ListBoxItem<string>> ListOptions => Enumerable.Range(1, 30)
+        .Select(index => new ListBoxItem<string>($"item-{index}", $"{T("Demo.Modal.PopupTests.Option")} {index:00}"))
+        .ToArray();
+    private IReadOnlyList<ActionMenuItem> Actions =>
+    [
+        new("one", T("Demo.Modal.PopupTests.OptionOne")),
+        new("two", T("Demo.Modal.PopupTests.OptionTwo")),
+        new("three", T("Demo.Modal.PopupTests.OptionThree"))
+    ];
+
+    private void Open(string example)
+    {
+        activeExample = example;
+        selectedAction = "—";
+        testOpen = true;
+    }
+
+    private void SelectAction(string key) => selectedAction = Actions.First(item => item.Key == key).Text;
+}

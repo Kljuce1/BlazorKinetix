@@ -1,12 +1,21 @@
-@page "/docs"
+@page "/en/docs"
+@page "/es/docs"
 @inject KinetixTexts Texts
+@inject NavigationManager Navigation
 
 <PageTitle>@T("Demo.Docs.PageTitle")</PageTitle>
+<HeadContent>
+    <meta name="description" content="@T("Demo.Docs.Intro")" />
+    <link rel="canonical" href="@DocsUrl" />
+    <link rel="alternate" hreflang="en" href="@EnglishUrl" />
+    <link rel="alternate" hreflang="es" href="@SpanishUrl" />
+    <link rel="alternate" hreflang="x-default" href="@EnglishUrl" />
+</HeadContent>
 <div class="docs-layout">
 <aside class="docs-sidebar"><DocsNav /></aside>
 <details class="docs-mobile-menu"><summary>@T("Demo.Docs.Navigation")</summary><DocsNav /></details>
 <div class="docs" id="start">
-    <a href="/">@T("Demo.Docs.Back")</a>
+    <a href="@HomePath">@T("Demo.Docs.Back")</a>
     <span class="eyebrow">@T("Demo.Docs.Eyebrow")</span>
     <h1>@T("Demo.Docs.Title")</h1>
     <p>@T("Demo.Docs.Intro")</p>
@@ -159,9 +168,10 @@
 
 &lt;Modal Title="Details" Size="ModalSize.Compact"
        @@bind-IsOpen="detailsOpen"&gt;
-    &lt;p&gt;Place any Razor content here.&lt;/p&gt;
+    &lt;DatePicker UsePopover="true" @@bind-Value="date" /&gt;
 &lt;/Modal&gt;</code></pre>
     <p>@T("Demo.Docs.ModalBody")</p>
+    <p>@T("Demo.Docs.ModalPopover")</p>
     <DocsApi Name="Modal" />
 
     <h2 id="dialog">Dialog</h2>
@@ -293,4 +303,8 @@
 
 @code {
     private string T(string key) => Texts.Get(key);
+    private string HomePath => $"/{System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName}/";
+    private string EnglishUrl => new Uri(new Uri(Navigation.BaseUri), "en/docs").AbsoluteUri;
+    private string SpanishUrl => new Uri(new Uri(Navigation.BaseUri), "es/docs").AbsoluteUri;
+    private string DocsUrl => System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "es" ? SpanishUrl : EnglishUrl;
 }
